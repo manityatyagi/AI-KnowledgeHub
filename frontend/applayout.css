@@ -1,0 +1,34 @@
+.app-layout {
+  display: flex;
+  height: 100vh;
+  background: #f5f7fa;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.sidebar {
+  width: 260px;
+  background: #232946;
+  color: #fff;
+  padding: 1rem 0;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+}
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.header {
+  padding: 1rem 2rem;
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #232946;
+  letter-spacing: 1px;
+}
+.content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}

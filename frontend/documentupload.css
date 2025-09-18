@@ -1,0 +1,23 @@
+.document-upload {
+  margin-bottom: 1rem;
+}
+.doc-upload-btn {
+  background: #eebbc3;
+  border: none;
+  color: #232946;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.2s;
+}
+.doc-upload-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.doc-upload-btn:hover:not(:disabled) {
+  background: #ffd6e0;
+}

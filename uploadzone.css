@@ -1,0 +1,16 @@
+.upload-zone {
+  background: #eebbc3;
+  border: none;
+  color: #232946;
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.upload-zone:hover {
+  background: #ffd6e0;
+}
