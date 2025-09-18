@@ -31,10 +31,5 @@ const subSchema = new mongoose.Schema({
     }
 }, {timestamps: true});
 
-// subSchema.pre('save', async( aiCredits ) => {
-//      if(this.isModified(aiCredits)) {
-//         this.aiCredits = new Date(Date.now + 30 )
-//      }
-// })
 
-export const Subscription = mongoose.model("Subscription", subSchema);
+export default Subscription = mongoose.model("Subscription", subSchema);

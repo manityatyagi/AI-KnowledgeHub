@@ -1,7 +1,7 @@
 import User from '../models/user.model.js';
 import jwt from 'jsonwebtoken';
 
-const protect = async(req, res, next) => {
+const verifyToken = async(req, res, next) => {
     let token;
 
     try {
@@ -26,4 +26,4 @@ const protect = async(req, res, next) => {
     }
 }
 
-export default protect;
+export default verifyToken;

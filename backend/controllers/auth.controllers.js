@@ -21,7 +21,7 @@ const register = async(req, res) => {
             username: username,
             email: email,
             password: password,
-            isActive: false
+            isActive: true
         });
         const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: '1d' });
         await user.save();
@@ -37,7 +37,7 @@ const register = async(req, res) => {
             token: user.token,
             username: user.username,
             email: user.email,
-            status: user.isActive == 'true' ? 'Active' : 'Unactive',
+            status: user.isActive ? 'Active' : 'Unactive',
         });
     } catch (error) {
         console.error(error.message);
@@ -59,9 +59,9 @@ const login = async(req, res) => {
 
         res.status(201).json({
             success: true,
-            token: user.token,
+            token,
             username: user.username,
-            email: user.email
+            email: user.email,
         });
     } catch (error) {
         console.error(error.message);
@@ -79,8 +79,8 @@ const updateProfile = async(req, res) => {
             });
         }
 
-        const user = await User.findone({ email }).select("+password")
-        if(!user && !user.comparePassword(currentpassword)) {
+        const user = await User.findOne({ email }).select("+password")
+        if(!user && !(await user.comparePassword(currentpassword))) {
             return res.status(403).json({
                 message: 'Invalid password or email'
             });
@@ -99,7 +99,7 @@ const updateProfile = async(req, res) => {
 const getProfile = async(req, res) => {
     try {
         const { email } = req.user;
-        const user = await User.findone({ email }).select("+username +isActive +avatarUrl");
+        const user = await User.findOne({ email }).select("+username +isActive +avatarUrl");
         if(!user) {
             return res.status(403).json({
                 message: 'Cannot get the user'
@@ -128,16 +128,18 @@ const logout = async(req, res) => {
                 message: "User doesn't  exist"
             });
         }
-        const activeStatus = user.map(a => a.isActive === true ? a.isActive = !isActive : a.isActive = isActive);
-        user.isActive = activeStatus;
+        user.isActive = false;
         await user.save();
 
         res.status(201).json({
             status: success,
-            message: "User successfullly logged out"
+            message: "User successfullly logged out",
+            status: user.isActive ? "Active" : "Inactive"
         });
     } catch (error) {
         console.error(error.message);
         return res.status(500);
     }
 }
+
+export { login, logout, register, updateProfile, getProfile }

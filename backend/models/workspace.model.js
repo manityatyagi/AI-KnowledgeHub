@@ -17,4 +17,4 @@ const workspaceSchema = new mongoose.Schema({
     }]
 }, {timestamps: true});
 
-export const Workspace = mongoose.model("Workspace", workspaceSchema);
+export default Workspace = mongoose.model("Workspace", workspaceSchema);
