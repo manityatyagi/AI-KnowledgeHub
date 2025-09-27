@@ -10,7 +10,7 @@ const connectDB = async() => {
         const conn = await mongoose.connect(process.env.MONGODB_URI);
         console.log(`MONGODB connected successfully : ${conn.connection.host}`);
 
-
+        
         mongoose.connection.on("connected", () => {
             console.log("MONGODB is connected to the host");
         });

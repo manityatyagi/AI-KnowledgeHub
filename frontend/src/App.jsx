@@ -22,14 +22,6 @@ const ProtectedRoute = ({ children }) => {
 };
 
 function App() {
-  const isAuthenticated = useSelector(selectIsAuthenticated);
-  
-  useEffect(() => {
-    if (isAuthenticated) {
-      initSocket();
-    }
-  }, [isAuthenticated]);
-
   return (
     <BrowserRouter>
       <Routes>
