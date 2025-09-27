@@ -1,6 +1,6 @@
-import { Document } from "../models/document.model.js";
-import { Workspace } from "../models/workspace.model.js";
-import { Subscription } from "../models/subscription.model.js";
+import Document from "../models/document.model.js";
+import Workspace from "../models/workspace.model.js";
+import Subscription from "../models/subscription.model.js";
 import imagekit from 'imagekit';
 
 const getDocuments = async(req, res) => {
@@ -103,3 +103,5 @@ const deleteDocument = async(req, res) => {
       return res.status(500); 
    }
 }
+
+export { getDocuments, uploadDocument, getDocument, deleteDocument };

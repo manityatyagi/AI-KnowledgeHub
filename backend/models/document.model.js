@@ -57,4 +57,5 @@ const DocumentSchema = new mongoose.Schema({
 
 DocumentSchema.index({ workspaceId: 1, status: 1 });
 
-export default Document = mongoose.model('Document', DocumentSchema);
+const Document = mongoose.model('Document', DocumentSchema);
+export default Document

@@ -5,7 +5,205 @@ body {
   background: #f5f7fa;
   color: #232946;
   font-family: "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 * {
   box-sizing: border-box;
+}
+
+.login-container,
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+      1200px 600px at -10% -20%,
+      #e0e7ff 0%,
+      rgba(224, 231, 255, 0) 60%
+    ),
+    radial-gradient(
+      1000px 500px at 110% 0%,
+      #fde68a 0%,
+      rgba(253, 230, 138, 0) 60%
+    ),
+    linear-gradient(135deg, #eef2ff 0%, #f5f3ff 45%, #fff7ed 100%);
+}
+
+.login-form-wrapper,
+.register-form-wrapper {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(79, 70, 229, 0.06);
+  padding: 1.25rem 1.25rem 1.35rem;
+  backdrop-filter: saturate(140%) blur(2px);
+}
+
+.login-form-wrapper h2,
+.register-form-wrapper h2 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.4rem;
+  color: #111827;
+}
+
+.login-form-wrapper .error-message,
+.register-form-wrapper .error-message {
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  margin-bottom: 0.85rem;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #374151;
+}
+.form-group input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #111827;
+}
+.form-group input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+.form-group input::placeholder {
+  color: #9ca3af;
+}
+.form-group input.error {
+  border-color: #ef4444;
+}
+.error-text {
+  display: block;
+  margin-top: 0.35rem;
+  color: #b91c1c;
+  font-size: 0.8rem;
+}
+
+.error-message,
+.success-message {
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 0.85rem;
+  font-size: 0.9rem;
+}
+.error-message {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+.success-message {
+  background: #dcfce7;
+  color: #14532d;
+  border: 1px solid #bbf7d0;
+}
+
+.login-button,
+.register-button,
+.update-button {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #4f46e5 0%, #5b21b6 100%);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.login-button:hover,
+.register-button:hover,
+.update-button:hover {
+  filter: brightness(1.03);
+}
+.login-button:disabled,
+.register-button:disabled,
+.update-button:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.form-footer {
+  margin-top: 0.85rem;
+  color: #4b5563;
+  font-size: 0.9rem;
+}
+.form-footer a {
+  color: #4f46e5;
+  text-decoration: none;
+}
+.form-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 640px) {
+  .login-form-wrapper,
+  .register-form-wrapper {
+    padding: 1.5rem;
+  }
+}
+
+/* Soft animated glow elements */
+.login-container::before,
+.register-container::before {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  left: -160px;
+  top: -160px;
+  background: radial-gradient(
+    circle at center,
+    rgba(79, 70, 229, 0.28) 0%,
+    rgba(79, 70, 229, 0) 60%
+  );
+  filter: blur(10px);
+  animation: floatA 10s ease-in-out infinite alternate;
+}
+
+.login-container::after,
+.register-container::after {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: -180px;
+  bottom: -220px;
+  background: radial-gradient(
+    circle at center,
+    rgba(253, 186, 116, 0.28) 0%,
+    rgba(253, 186, 116, 0) 60%
+  );
+  filter: blur(10px);
+  animation: floatB 12s ease-in-out infinite alternate;
+}
+
+@keyframes floatA {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+  100% {
+    transform: translateY(20px) translateX(10px) scale(1.05);
+  }
+}
+@keyframes floatB {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+  100% {
+    transform: translateY(-16px) translateX(-8px) scale(1.04);
+  }
 }

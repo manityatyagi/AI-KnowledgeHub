@@ -63,7 +63,7 @@ import React, { useEffect, useState } from "react";
 import { FaPlus, FaFolderOpen, FaCheck } from "react-icons/fa";
 import axios from "../api/axios";
 import SkeletonLoader from "./feedback/skeletonloader";
-import "./workspacelist.css";
+import "../../workspacelist.css";
 
 const WorkspaceList = ({ selectedWorkspace, setSelectedWorkspace }) => {
   const [workspaces, setWorkspaces] = useState([]);

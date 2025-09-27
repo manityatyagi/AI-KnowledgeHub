@@ -1,5 +1,5 @@
-import { User } from "../models/user.model.js";
-import { Workspace } from "../models/workspace.model.js";
+import User from "../models/user.model.js";
+import Workspace from "../models/workspace.model.js";
 
 const AIChat = async(req, res) => {
     try {

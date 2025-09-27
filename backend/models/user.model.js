@@ -12,11 +12,12 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true,
         unique: true,
-        minLength: [8, "Email must be atlest 8 charcterss long"]
+        minLength: [8, "Email must be at least 8 characters long"]
     },
     password: {
         type: String,
-        required: true
+        required: true,
+        select: false
     },
     role: {
         type: String,
@@ -38,15 +39,16 @@ const userSchema = new mongoose.Schema({
     }
 }, {timestamps: true});
 
-userSchema.pre('save', async(next) => {
-    if(this.isModified(password)) {
+userSchema.pre('save', async function (next) {
+    if (this.isModified('password')) {
         this.password = await bcrypt.hash(this.password, 10);
     }
     next();
-})
+});
 
 userSchema.methods.comparePassword = async function(passwordCheck) {
     return await bcrypt.compare(passwordCheck, this.password);
 }
 
-export default User = mongoose.model("User", userSchema);
+const User = mongoose.model("User", userSchema);
+export default User;

@@ -106,7 +106,6 @@ const getAnswer = async (question, workspaceId) => {
       llm = initializeLLM();
     }
     const retriever = getRetrieverWithFilter(workspaceId);
-    
     const relevantDocs = await retriever.getRelevantDocuments(question);
     
     let context = relevantDocs.map(doc => doc.pageContent).join('\n\n');

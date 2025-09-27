@@ -114,7 +114,7 @@ import { FaPaperPlane } from "react-icons/fa";
 import UploadZone from "./uploadzone";
 import LoadingSpinner from "./feedback/loadingspinner";
 import axios from "../api/axios";
-import "./chatinterface.css";
+import "../../chatinterface.css";
 
 const ChatInterface = () => {
   const [messages, setMessages] = useState([]);

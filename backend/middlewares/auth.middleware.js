@@ -2,28 +2,30 @@ import User from '../models/user.model.js';
 import jwt from 'jsonwebtoken';
 
 const verifyToken = async(req, res, next) => {
-    let token;
+    let token = undefined;
 
     try {
-        if(req.headers?.authorization && 
-                        req.headers.authorization.startsWith('Bearer')) {
-            token = await req.headers.authorization.split('')[0];
+        const authHeader = req.headers?.authorization || '';
+        if (authHeader.startsWith('Bearer ')) {
+            token = authHeader.split(' ')[1];
+        } else if (req?.cookies?.jwt) {
+            token = req.cookies.jwt;
         }
-        else if(req?.cookies?.jwt) {
-            token = req.cookies.jwt;    
+
+        if (!token) {
+            return res.status(401).json({ message: 'Unauthorized' });
         }
-           const decoded = jwt.verify(token, process.env.JWT_SECRET);
-           const user = await User.findById(decoded.id).populate("username email isActive");
-           if(!user) {
-              throw new Error("User doesn't exists");
-           }
-           req.user = decoded;
-           next();
-    } 
-    catch (error) {
-        return res.status(500);
-        throw new Error(error.message);        
+
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const user = await User.findById(decoded.userId).select('+email +username +isActive');
+        if (!user) {
+            return res.status(401).json({ message: 'Invalid token' });
+        }
+        req.user = { id: user._id.toString(), email: user.email, username: user.username };
+        next();
+    } catch (error) {
+        return res.status(401).json({ message: 'Unauthorized' });
     }
 }
 
-export default verifyToken;
+export { verifyToken };

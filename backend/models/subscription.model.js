@@ -31,5 +31,5 @@ const subSchema = new mongoose.Schema({
     }
 }, {timestamps: true});
 
-
-export default Subscription = mongoose.model("Subscription", subSchema);
+const Subscription = mongoose.model("Subscription", subSchema);
+export default Subscription

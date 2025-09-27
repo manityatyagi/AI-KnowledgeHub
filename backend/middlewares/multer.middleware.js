@@ -3,8 +3,8 @@ import fs from 'fs';
 import path from 'path';
 
 const uploadDir = 'tmp/my-uploads';
-if(!fs.mkdirSync(uploadDir)) {
-    fs.mkdirSync(uploadDir, { recursive: true })
+if (!fs.existsSync(uploadDir)) {
+    fs.mkdirSync(uploadDir, { recursive: true });
 }
 
 const storage = multer.diskStorage({
@@ -20,7 +20,7 @@ const storage = multer.diskStorage({
 const upload = multer({ 
     storage: storage, 
     limits: { 
-        fileSize: 5 * 1024 * 1024
+        fileSize: 10 * 1024 * 1024
     }
 });
 

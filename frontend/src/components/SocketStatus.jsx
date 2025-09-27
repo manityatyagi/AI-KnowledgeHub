@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { onConnectionStatus, onMaxRetriesExceeded, reconnectSocket } from '../api/socket';
-import './SocketStatus.css';
+import '../../SocketStatus.css';
 
 const SocketStatus = () => {
   const [status, setStatus] = useState({ connected: false, error: null, attempts: 0, maxAttempts: 5 });

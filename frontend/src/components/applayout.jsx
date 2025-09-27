@@ -4,7 +4,7 @@ import ChatInterface from "./chatinterface";
 import DocumentUpload from "./documentupload";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "./applayout.css";
+import "../../applayout.css";
 
 const AppLayout = () => {
   const [selectedWorkspace, setSelectedWorkspace] = useState(null);

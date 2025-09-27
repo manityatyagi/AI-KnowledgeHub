@@ -1,15 +1,15 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 import './App.css';
 import { initSocket } from './api/socket';
-import AppLayout from './components/applayout';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import Dashboard from './pages/Dashboard';
-import Documents from './pages/Documents';
-import Chat from './pages/Chat';
-import Settings from './pages/Settings';
+import AppLayout from './components/layout/AppLayout.jsx';
+import Login from './components/pages/auth/Login.jsx';
+import Register from './components/pages/auth/Register.jsx';
+import Dashboard from './components/pages/Dashboard.jsx';
+import Documents from './components/pages/Documents.jsx';
+import Chat from './components/pages/Chat.jsx';
+import Settings from './components/pages/Settings.jsx';
 
 import { selectIsAuthenticated } from './store/slices/authSlice';
 
@@ -22,6 +22,14 @@ const ProtectedRoute = ({ children }) => {
 };
 
 function App() {
+  const isAuthenticated = useSelector(selectIsAuthenticated);
+  
+  useEffect(() => {
+    if (isAuthenticated) {
+      initSocket();
+    }
+  }, [isAuthenticated]);
+
   return (
     <BrowserRouter>
       <Routes>
@@ -34,8 +42,8 @@ function App() {
         }>
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="dashboard" element={<Dashboard />} />
-          <Route path="workspace/:workspaceId/documents" element={<Documents />} />
-          <Route path="workspace/:workspaceId/chat" element={<Chat />} />
+          <Route path="documents" element={<Documents />} />
+          <Route path="chat" element={<Chat />} />
           <Route path="settings" element={<Settings />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import axios from '../api/axios';
+import axios from '../../api/axios';
 
 const Dashboard = () => {
   const [workspaces, setWorkspaces] = useState([]);

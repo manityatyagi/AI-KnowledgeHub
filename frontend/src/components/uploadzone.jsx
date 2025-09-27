@@ -106,7 +106,7 @@
 
 import React, { useRef } from "react";
 import { FaUpload } from "react-icons/fa";
-import "./uploadzone.css";
+import '../../uploadzone.css';
 
 const UploadZone = () => {
   const fileInput = useRef();
