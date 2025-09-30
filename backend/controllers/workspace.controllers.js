@@ -1,5 +1,5 @@
 import Workspace from "../models/workspace.model.js";
-import User from "../models/user.model.js";
+import { User } from "../models/user.model.js";
 
 const createWorkspace = async(req, res) => {
     try {
