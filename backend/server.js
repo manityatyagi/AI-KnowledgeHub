@@ -19,7 +19,7 @@ app.use(express.urlencoded({ extended: true }));
 const allowedOrigin = process.env.FRONTEND_URL || 'http://localhost:3001';
 app.use(
     cors({
-        origin: '*',
+        origin: allowedOrigin,
         credentials: true,
         methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
         allowedHeaders: ['Content-Type', 'Authorization']
@@ -49,7 +49,7 @@ io.on('connection', (socket) => {
     });
 });
 
-const PORT = process.env.PORT || 4000;
+const PORT = 4000
 const start = async () => {
     try {
         if (process.env.MONGODB_URI) {

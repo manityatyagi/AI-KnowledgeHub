@@ -1,5 +1,5 @@
 import { io } from 'socket.io-client';
-const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5500';
+const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:4000';
 let socket;
 let connectionAttempts = 0;
 const MAX_RECONNECTION_ATTEMPTS = 5;
