@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
-import axios from '../api/axios';
-import { initSocket, subscribeToChatMessages, sendChatMessage, disconnectSocket } from '../api/socket';
+import axios from '../../api/axios';
+import { initSocket, subscribeToChatMessages, sendChatMessage, disconnectSocket } from '../../api/socket';
 
 const Chat = () => {
   const [messages, setMessages] = useState([]);
@@ -33,7 +33,7 @@ const Chat = () => {
   const fetchMessages = async () => {
     try {
       setIsLoading(true);
-      const response = await axios.get('/aichat/messages');
+      const response = await axios.get('/ai-chat/messages');
       setMessages(response.data);
       setError(null);
     } catch (err) {
@@ -65,7 +65,7 @@ const Chat = () => {
     try {
        sendChatMessage(newMessage, user?.id);
       
-       const response = await axios.post('/aichat/send', { content: newMessage });
+       const response = await axios.post('/ai-chat/send', { content: newMessage });
       setMessages(prev => prev.filter(msg => !msg.isTemp).concat(response.data));
     } catch (err) {
       setError('Failed to send message. Please try again.');

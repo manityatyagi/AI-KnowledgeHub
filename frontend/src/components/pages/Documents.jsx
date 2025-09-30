@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
-import axios from '../api/axios';
+import axios from '../../api/axios';
+import ImageUploader from '@/components/ImageUploader';
+import { Trash2, FileText, Eye } from 'lucide-react';
 
 const Documents = () => {
   const [documents, setDocuments] = useState([]);
@@ -8,6 +10,7 @@ const Documents = () => {
   const [selectedFile, setSelectedFile] = useState(null);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
+  const [uploadedImages, setUploadedImages] = useState([]);
 
   useEffect(() => {
     fetchDocuments();
@@ -91,7 +94,7 @@ const Documents = () => {
       {error && <div className="error-message">{error}</div>}
 
       <section className="upload-section">
-        <h2>Upload New Document</h2>
+        <h2 className="flex items-center gap-2">Upload New Document</h2>
         <div className="upload-form">
           <input 
             type="file" 
@@ -119,6 +122,23 @@ const Documents = () => {
         )}
       </section>
 
+      <section className="mt-10">
+        <h2 className="text-xl font-semibold">Upload Images (ImageKit)</h2>
+        <p className="text-gray-600 mb-3">Optimized CDN uploads with previews and progress.</p>
+        <ImageUploader onUploaded={(items)=>setUploadedImages(prev=>[...items, ...prev])} />
+
+        {uploadedImages.length > 0 && (
+          <div className="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {uploadedImages.map((img, idx) => (
+              <a key={idx} href={img.url} target="_blank" rel="noreferrer" className="block group overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm hover:shadow-md">
+                <img src={img.url} alt={img.name || `image-${idx}`} className="w-full h-40 object-cover" />
+                <div className="p-2 text-sm text-gray-700 truncate group-hover:text-gray-900">{img.name || 'Uploaded image'}</div>
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+
       <section className="documents-list-section">
         <h2>Your Documents</h2>
         
@@ -130,10 +150,7 @@ const Documents = () => {
           <div className="documents-grid">
             {documents.map(doc => (
               <div key={doc._id} className="document-card">
-                <div className="document-icon">
-                  {/* Icon based on file type */}
-                  📄
-                </div>
+                <div className="document-icon"><FileText className="w-6 h-6" /></div>
                 <div className="document-info">
                   <h3>{doc.filename}</h3>
                   <p>Type: {doc.mimetype || 'Unknown'}</p>
@@ -141,12 +158,9 @@ const Documents = () => {
                   <p>Uploaded: {new Date(doc.createdAt).toLocaleDateString()}</p>
                 </div>
                 <div className="document-actions">
-                  <button className="view-button">View</button>
-                  <button 
-                    className="delete-button"
-                    onClick={() => handleDeleteDocument(doc._id)}
-                  >
-                    Delete
+                  <button className="view-button inline-flex items-center gap-1"><Eye className="w-4 h-4" /> View</button>
+                  <button className="delete-button inline-flex items-center gap-1" onClick={() => handleDeleteDocument(doc._id)}>
+                    <Trash2 className="w-4 h-4" /> Delete
                   </button>
                 </div>
               </div>

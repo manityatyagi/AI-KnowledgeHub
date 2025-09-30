@@ -1,48 +1,61 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-    user: User | null,
+    user: null,
+    token: null,
     isAuthenticated: false,
     isLoading: false,
-    error: '' | null
-}
+    error: null,
+};
 
 const authSlice = createSlice({
     name: 'auth',
     initialState,
     reducers: {
-        loginStart: (state, action) => {
-            state.isLoading = true,
-            state.error = null
+        loginStart: (state) => {
+            state.isLoading = true;
+            state.error = null;
         },
         loginSuccess: (state, action) => {
             state.isLoading = false;
             state.error = null;
-            state.user = action.payload;
-            state.isAuthenticated = true;
+            const { token, username, email } = action.payload || {};
+            state.user = { name: username || '', email: email || '' };
+            state.token = token || null;
+            state.isAuthenticated = Boolean(token);
+            if (token) {
+                localStorage.setItem('authtoken', token);
+            }
         },
         loginFailure: (state, action) => {
             state.isLoading = false;
-            state.error = action.payload;
+            state.error = action.payload || 'Authentication failed';
             state.user = null;
+            state.token = null;
             state.isAuthenticated = false;
         },
-        logout: (state, action) => {
+        logout: (state) => {
             state.user = null;
+            state.token = null;
             state.isAuthenticated = false;
             state.isLoading = false;
             state.error = null;
+            localStorage.removeItem('authtoken');
         },
         clearError: (state) => {
             state.error = null;
         },
         setUser: (state, action) => {
             state.user = action.payload;
-            state.isAuthenticated = true; 
+            state.isAuthenticated = true;
+        },
+        updateUser: (state, action) => {
+            state.user = action.payload;
         },
     },
 });
 
-export const { loginStart, loginFailure, loginSuccess, logout, clearError, setUser } = authSlice.actions
+export const selectIsAuthenticated = (state) => state.auth.isAuthenticated;
+export const { loginStart, loginFailure, loginSuccess, logout, clearError, setUser, updateUser } = authSlice.actions;
 
 export default authSlice.reducer;

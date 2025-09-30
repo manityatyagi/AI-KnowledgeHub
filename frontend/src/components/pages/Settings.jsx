@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { updateUser } from '../store/slices/authSlice';
-import axios from '../api/axios';
+import { updateUser } from '../../store/slices/authSlice';
+import axios from '../../api/axios';
 
 const Settings = () => {
   const user = useSelector(state => state.auth.user);
@@ -116,9 +116,9 @@ const Settings = () => {
     setSuccessMessage('');
     
     try {
-      await axios.put('/auth/password', {
-        currentPassword: formData.currentPassword,
-        newPassword: formData.newPassword
+      await axios.put('/auth/profile', {
+        currentpassword: formData.currentPassword,
+        newpassword: formData.newPassword
       });
       
       setSuccessMessage('Password updated successfully!');
